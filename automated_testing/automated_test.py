@@ -874,3 +874,17 @@ def test_soma_root():
 
   assert skel.vertices.shape[0] > 1
 
+def test_cross_sectional_area_runs():
+  import crackle
+  arr = np.ones([200,200,200], dtype=np.uint8, order="F")
+  
+  vertices = np.array([[100,100,100], [101,100,100]], dtype=np.float32)
+  edges = np.array([[0,1]], dtype=np.uint32)
+
+  skel = Skeleton(vertices, edges, segid=1)
+  skel = kimimaro.cross_sectional_area(arr, skel)
+  assert np.all(skel.cross_sectional_area == np.array([40000, 40000]))
+
+  arr = crackle.compressa(arr)
+  skel = kimimaro.cross_sectional_area(arr, skel)
+  assert np.all(skel.cross_sectional_area == np.array([40000, 40000]))
