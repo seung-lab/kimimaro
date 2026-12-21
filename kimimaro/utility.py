@@ -588,10 +588,10 @@ def cross_sectional_area(
     else:
       if len(skel_labels) == 1:
         uniq = set([])
-        if contains(all_labels, skel_labels[0]):
+        if fastremap.contains(all_labels, skel_labels[0]):
           uniq = set([skel_labels[0]])          
       else:
-        uniq = set(unique(all_labels))
+        uniq = set(fastremap.unique(all_labels))
         uniq.intersection_update(set(skel_labels))
         uniq.discard(0)
       iterator = tqdm(
